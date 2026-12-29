@@ -485,40 +485,34 @@ function updateCounter() {
 updateCounter();
 setInterval(updateCounter, 1000);
 </script>
-<!-- MÚSICA DE FONDO -->
-<audio id="musicaFondo" autoplay loop preload="auto">
-  <source src="Te%20Amo%20-%20Franco%20de%20Vita%20Saxof%C3%B3n%20cover.mp3" type="audio/mpeg">
+  <audio id="musicaFondo" loop preload="auto">
+  <source src="https://dx183021.github.io/siempre_juntos/Te%20Amo%20-%20Franco%20de%20Vita%20Saxof%C3%B3n%20cover.mp3" type="audio/mpeg">
 </audio>
 
-<button id="botonMusica"
-onclick="activarMusica()"
-style="position:fixed;bottom:20px;right:20px;z-index:9999;
-background:#d8b56a;color:#222;border:none;padding:13px 20px;
-border-radius:30px;cursor:pointer;font-size:14px;">
-🎵 Escuchar nuestra música ❤️
+<button id="botonMusica" onclick="activarMusica()" 
+style="position:fixed;bottom:20px;right:20px;z-index:99999;
+background:#d8b56a;color:#222;border:0;padding:13px 20px;
+border-radius:30px;cursor:pointer;">
+🎵 Nuestra música ❤️
 </button>
 
 <script>
 function activarMusica() {
   const audio = document.getElementById("musicaFondo");
+  const boton = document.getElementById("botonMusica");
 
   if (audio.paused) {
-    audio.play();
-    document.getElementById("botonMusica").innerHTML =
-      "🎵 Música activada ❤️";
+    audio.play().then(() => {
+      boton.innerHTML = "⏸ Pausar música";
+    }).catch(error => {
+      alert("No se pudo reproducir la música. Intenta nuevamente.");
+    });
   } else {
     audio.pause();
-    document.getElementById("botonMusica").innerHTML =
-      "🎵 Escuchar nuestra música ❤️";
+    boton.innerHTML = "🎵 Nuestra música ❤️";
   }
 }
-
-window.addEventListener("load", function() {
-  const audio = document.getElementById("musicaFondo");
-  audio.play().catch(() => {
-    console.log("Pulsa el botón para iniciar la música");
-  });
-});
 </script>
+
 </body>
 </html>
