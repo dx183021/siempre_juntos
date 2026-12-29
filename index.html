@@ -485,6 +485,15 @@ function updateCounter() {
 updateCounter();
 setInterval(updateCounter, 1000);
 </script>
+<audio id="musicaFondo" autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
 
+<button onclick="document.getElementById('musicaFondo').play()"
+style="position:fixed; bottom:20px; right:20px; z-index:9999;
+background:#d8b56a; color:#222; border:none; padding:12px 18px;
+border-radius:30px; cursor:pointer;">
+🎵 Nuestra música ❤️
+</button>
 </body>
 </html>
